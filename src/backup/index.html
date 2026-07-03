@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Bloom Bliss offers luxury floral arrangements with artisan styling, premium packaging, and white-glove delivery for weddings, anniversaries, and special celebrations." />
+    <title>Bloom Bliss | Luxury Floral Studio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  
+    
+  </head>
+  <body class="bg-bloom-cream text-slate-900 antialiased font-body min-h-screen overflow-x-hidden relative">
+    <canvas id="petals-canvas"></canvas>
+
+    <div id="app" class="relative z-10">
+      <header id="main-header" class="fixed top-0 left-0 w-full z-40 transition-all duration-300 bg-white/70 backdrop-blur-md border-b border-transparent py-5">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4">
+          <a href="#" class="flex items-center gap-2 group text-2xl font-display font-black tracking-tight text-slate-900" aria-label="Bloom Bliss Home">
+            <span class="text-bloom-sage group-hover:text-bloom-gold transition-colors duration-300">🌸</span>
+            <span>Bloom<span class="font-normal italic text-bloom-sage">Bliss</span></span>
+          </a>
+          <nav id="desktop-nav" class="hidden lg:flex items-center gap-8 text-[11px] font-semibold uppercase tracking-[0.32em] text-slate-900">
+            <a href="#" class="hover:text-bloom-sage transition-colors">Home</a>
+            <a href="#featured-categories" class="hover:text-bloom-sage transition-colors">Collections</a>
+            <a href="#best-sellers" class="hover:text-bloom-sage transition-colors">Best Sellers</a>
+            <a href="#features" class="hover:text-bloom-sage transition-colors">Benefits</a>
+            <a href="#testimonials" class="hover:text-bloom-sage transition-colors">Reviews</a>
+          </nav>
+          <div class="flex items-center gap-3">
+            <button id="login-btn" class="hidden lg:inline-flex items-center justify-center rounded-full border border-bloom-sage/40 hover:border-bloom-sage px-6 py-2.5 text-[10px] font-bold uppercase tracking-[0.28em] text-bloom-sage hover:bg-bloom-sage/5 transition duration-300 cursor-pointer">Login</button>
+            <button id="wishlist-icon-btn" class="relative p-2 rounded-full hover:bg-bloom-sage-light text-slate-600 hover:text-bloom-sage transition-colors cursor-pointer" aria-label="Open Wishlist">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+              </svg>
+              <span id="wishlist-badge" class="absolute -top-0.5 -right-0.5 w-[18px] h-[18px] rounded-full bg-bloom-gold text-white font-mono text-[9px] font-bold flex items-center justify-center shadow-xs scale-0 transition-transform duration-300">0</span>
+            </button>
+            <button id="cart-icon-btn" class="relative p-2 rounded-full hover:bg-bloom-sage-light text-slate-600 hover:text-bloom-sage transition-colors cursor-pointer" aria-label="Open Shopping Bag">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+              </svg>
+              <span id="cart-badge" class="absolute -top-0.5 -right-0.5 w-[18px] h-[18px] rounded-full bg-bloom-sage text-white font-mono text-[9px] font-bold flex items-center justify-center shadow-xs scale-0 transition-transform duration-300">0</span>
+            </button>
+            <button id="mobile-menu-toggle" aria-label="Toggle Menu" class="lg:hidden p-2 text-slate-600 hover:text-slate-800 transition-colors cursor-pointer focus:outline-none">
+              <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+              </svg>
+              <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 hidden">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="mobile-nav" class="lg:hidden absolute top-full left-0 w-full bg-white border-t border-slate-100 py-6 px-6 hidden flex-col gap-4 text-center shadow-lg">
+          <a href="#" class="mobile-nav-link text-sm font-semibold text-slate-600 hover:text-bloom-sage py-2">Home</a>
+          <a href="#featured-categories" class="mobile-nav-link text-sm font-semibold text-slate-600 hover:text-bloom-sage py-2">Collections</a>
+          <a href="#best-sellers" class="mobile-nav-link text-sm font-semibold text-slate-600 hover:text-bloom-sage py-2">Best Sellers</a>
+          <a href="#features" class="mobile-nav-link text-sm font-semibold text-slate-600 hover:text-bloom-sage py-2">Benefits</a>
+          <a href="#testimonials" class="mobile-nav-link text-sm font-semibold text-slate-600 hover:text-bloom-sage py-2">Reviews</a>
+          <a href="#newsletter" class="mobile-nav-link text-sm font-semibold text-slate-600 hover:text-bloom-sage py-2">Join Us</a>
+          <button id="mobile-login-btn" class="mt-4 rounded-full border border-bloom-sage text-bloom-sage py-3 text-sm font-semibold hover:bg-bloom-sage/5 transition cursor-pointer">Login</button>
+        </div>
+      </header>
+
+       <section class="pt-32 pb-20 px-6 relative overflow-hidden bg-gradient-to-b from-white via-bloom-blush to-transparent">
+        <div class="absolute inset-x-0 top-0 h-96 bg-[radial-gradient(circle_at_top,rgba(236,85,156,0.14),transparent_55%)] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+          <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 leading-tight">Fresh Flowers<br>for Every<br>Special Moment</h1>
+            <p class="max-w-xl mx-auto lg:mx-0 text-sm sm:text-base text-slate-500 leading-relaxed">Handcrafted luxury bouquets made with farm-fresh flowers for birthdays, anniversaries, weddings, and celebrations.</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+              <a href="#best-sellers" class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 px-8 py-4 text-xs font-bold uppercase tracking-[0.26em] text-white shadow-[0_12px_30px_rgba(244,63,94,0.3)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">Shop Now</a>
+              <a href="#featured-categories" class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 px-8 py-4 text-xs font-bold uppercase tracking-[0.26em] shadow-[0_4px_12px_rgba(0,0,0,0.02)] transition duration-300 hover:bg-slate-50 hover:text-slate-950 cursor-pointer">Explore Collection</a>
+            </div>
+          </div>
+          <div class="lg:col-span-6 relative flex justify-center">
+            <div class="absolute -bottom-12 -right-12 w-80 h-80 rounded-full bg-bloom-blush/80 blur-3xl animate-float-bouquet"></div>
+            <div class="absolute -top-12 -left-12 w-64 h-64 rounded-full bg-bloom-gold/10 blur-3xl"></div>
+            <div class="relative w-full max-w-[500px] aspect-[4/5] rounded-[2.5rem] bg-white border border-slate-150 shadow-[0_30px_80px_rgba(92,111,89,0.15)] overflow-hidden group">
+              <div class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/10 to-white/30 z-10 pointer-events-none group-hover:translate-x-full transition-transform duration-1000 ease-out"></div>
+              <img src="/images/hero_luxury_bouquet.png" alt="Luxury Bouquet containing roses, lilies, tulips, peonies, orchids, baby's breath, and eucalyptus" class="w-full h-full object-cover transition-transform duration-750 ease-out group-hover:scale-105" />
+              <div class="absolute bottom-6 left-6 right-6 glass-panel p-5 rounded-2xl border border-white/50 z-20 shadow-lg text-left backdrop-blur-md">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <p class="text-[9px] uppercase tracking-[0.25em] text-bloom-gold font-bold">Signature Masterpiece</p>
+                    <h3 class="font-display font-bold text-base text-slate-900 mt-1">Blissful Symphony Bouquet</h3>
+                  </div>
+                  <span class="text-xs font-mono font-bold bg-bloom-sage text-white px-3.5 py-1.5 rounded-full shadow-xs">₹11,999</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+       <section id="featured-categories" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <span class="text-[10px] font-bold uppercase tracking-[0.35em] text-bloom-gold">Boutique Collections</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900">Elegant Category Selections</h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">Handpicked arrangements for romance, refined gifting, and seasonal styling.</p>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            
+            <!-- Red Roses -->
+            <div onclick="const btn = document.querySelector('.category-filter-btn[data-category=\'Roses\']'); if (btn) btn.click(); document.getElementById('best-sellers').scrollIntoView();" class="relative group h-64 rounded-[1.5rem] overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 cursor-pointer">
+              <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors z-10"></div>
+              <img src="/images/category_roses.png" alt="Red Roses Category" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+              <div class="absolute bottom-3 inset-x-3 glass-panel py-3 px-2 rounded-xl text-center z-20 border border-white/40 shadow-sm backdrop-blur-md">
+                <h3 class="font-display font-bold text-xs text-slate-900">🌹 Red Roses</h3>
+              </div>
+            </div>
+
+            <!-- Tulips -->
+            <div onclick="const btn = document.querySelector('.category-filter-btn[data-category=\'Tulips\']'); if (btn) btn.click(); document.getElementById('best-sellers').scrollIntoView();" class="relative group h-64 rounded-[1.5rem] overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 cursor-pointer">
+              <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors z-10"></div>
+              <img src="/images/category_tulips.png" alt="Tulips Category" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+              <div class="absolute bottom-3 inset-x-3 glass-panel py-3 px-2 rounded-xl text-center z-20 border border-white/40 shadow-sm backdrop-blur-md">
+                <h3 class="font-display font-bold text-xs text-slate-900">🌷 Tulips</h3>
+              </div>
+            </div>
+
+            <!-- Sunflowers -->
+            <div onclick="const btn = document.querySelector('.category-filter-btn[data-category=\'Sunflowers\']'); if (btn) btn.click(); document.getElementById('best-sellers').scrollIntoView();" class="relative group h-64 rounded-[1.5rem] overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 cursor-pointer">
+              <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors z-10"></div>
+              <img src="/images/category_sunflowers.png" alt="Sunflowers Category" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+              <div class="absolute bottom-3 inset-x-3 glass-panel py-3 px-2 rounded-xl text-center z-20 border border-white/40 shadow-sm backdrop-blur-md">
+                <h3 class="font-display font-bold text-xs text-slate-900">🌻 Sunflowers</h3>
+              </div>
+            </div>
+
+            <!-- Mixed Bouquets -->
+            <div onclick="const btn = document.querySelector('.category-filter-btn[data-category=\'Mixed\']'); if (btn) btn.click(); document.getElementById('best-sellers').scrollIntoView();" class="relative group h-64 rounded-[1.5rem] overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 cursor-pointer">
+              <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors z-10"></div>
+              <img src="/images/category_mixed.png" alt="Mixed Bouquets Category" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+              <div class="absolute bottom-3 inset-x-3 glass-panel py-3 px-2 rounded-xl text-center z-20 border border-white/40 shadow-sm backdrop-blur-md">
+                <h3 class="font-display font-bold text-xs text-slate-900">🌸 Mixed Bouquets</h3>
+              </div>
+            </div>
+
+            <!-- Wedding Bouquets -->
+            <div onclick="const btn = document.querySelector('.category-filter-btn[data-category=\'Wedding\']'); if (btn) btn.click(); document.getElementById('best-sellers').scrollIntoView();" class="relative group h-64 rounded-[1.5rem] overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 cursor-pointer">
+              <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors z-10"></div>
+              <img src="/images/category_wedding.png" alt="Wedding Bouquets Category" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+              <div class="absolute bottom-3 inset-x-3 glass-panel py-3 px-2 rounded-xl text-center z-20 border border-white/40 shadow-sm backdrop-blur-md">
+                <h3 class="font-display font-bold text-xs text-slate-900">💍 Wedding</h3>
+              </div>
+            </div>
+
+            <!-- Gift Hampers -->
+            <div onclick="const btn = document.querySelector('.category-filter-btn[data-category=\'Hampers\']'); if (btn) btn.click(); document.getElementById('best-sellers').scrollIntoView();" class="relative group h-64 rounded-[1.5rem] overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 cursor-pointer">
+              <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors z-10"></div>
+              <img src="/images/category_hampers.png" alt="Gift Hampers Category" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+              <div class="absolute bottom-3 inset-x-3 glass-panel py-3 px-2 rounded-xl text-center z-20 border border-white/40 shadow-sm backdrop-blur-md">
+                <h3 class="font-display font-bold text-xs text-slate-900">🎁 Gift Hampers</h3>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section id="best-sellers" class="py-24 px-6 bg-bloom-cream/40">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.35em] text-bloom-sage">Bloom Bliss Best Sellers</span>
+              <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900 mt-4">Signature bouquets crafted for luxury gifting</h2>
+              <p class="text-slate-400 text-sm sm:text-base leading-relaxed mt-4 max-w-xl">Browse our most loved arrangements, carefully designed to make every delivery feel exceptional.</p>
+            </div>
+            <button id="show-all-btn" class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-6 py-3 text-[10px] font-bold uppercase tracking-[0.35em] text-slate-900 transition hover:bg-slate-50 cursor-pointer">Show All Bouquets</button>
+          </div>
+          
+          <!-- Category Filter Buttons Row -->
+          <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+            <button class="category-filter-btn px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-bloom-sage text-white shadow-xs transition duration-300 cursor-pointer animate-pulse-gold" data-category="all">All</button>
+            <button class="category-filter-btn px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white text-slate-600 border border-slate-100 hover:border-slate-200 transition duration-300 cursor-pointer" data-category="Roses">Red Roses</button>
+            <button class="category-filter-btn px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white text-slate-600 border border-slate-100 hover:border-slate-200 transition duration-300 cursor-pointer" data-category="Tulips">Tulips</button>
+            <button class="category-filter-btn px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white text-slate-600 border border-slate-100 hover:border-slate-200 transition duration-300 cursor-pointer" data-category="Sunflowers">Sunflowers</button>
+            <button class="category-filter-btn px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white text-slate-600 border border-slate-100 hover:border-slate-200 transition duration-300 cursor-pointer" data-category="Mixed">Mixed Bouquets</button>
+            <button class="category-filter-btn px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white text-slate-600 border border-slate-100 hover:border-slate-200 transition duration-300 cursor-pointer" data-category="Wedding">Wedding Bouquets</button>
+            <button class="category-filter-btn px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white text-slate-600 border border-slate-100 hover:border-slate-200 transition duration-300 cursor-pointer" data-category="Hampers">Gift Hampers</button>
+          </div>
+
+          <div id="bouquets-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8"></div>
+        </div>
+      </section>
+
+      <section id="features" class="py-24 px-6 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <span class="text-[10px] font-bold uppercase tracking-[0.35em] text-bloom-gold">Why Bloom Bliss</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900">Luxury service, fresh blooms, effortless gifting</h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">Our signature process ensures every bouquet ships beautifully, stays fresh longer, and arrives with meaningful presentation.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+            <article class="glass-card p-8 rounded-[2.5rem] border border-slate-200/70 shadow-xl hover:shadow-2xl transition">
+              <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-bloom-sage-light text-bloom-sage text-2xl">🌿</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mb-3">Farm-Fresh Sourcing</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">Premium stems from boutique growers arrive at our studio within 24 hours of assembly.</p>
+            </article>
+            <article class="glass-card p-8 rounded-[2.5rem] border border-slate-200/70 shadow-xl hover:shadow-2xl transition">
+              <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-bloom-sage-light text-bloom-sage text-2xl">🚛</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mb-3">White-Glove Delivery</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">Same-day delivery in select markets with safe handling and elegant packaging.</p>
+            </article>
+            <article class="glass-card p-8 rounded-[2.5rem] border border-slate-200/70 shadow-xl hover:shadow-2xl transition">
+              <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-bloom-sage-light text-bloom-sage text-2xl">🎀</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mb-3">Artisan Presentation</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">Each bouquet is finished with luxe ribbon, branded packaging, and a handwritten note option.</p>
+            </article>
+            <article class="glass-card p-8 rounded-[2.5rem] border border-slate-200/70 shadow-xl hover:shadow-2xl transition">
+              <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-bloom-sage-light text-bloom-sage text-2xl">💌</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mb-3">Personalized Gifting</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">Customize messages, preferred blooms, and delivery timing with our boutique support team.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-20 px-6 bg-dark-bg text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.18),transparent_50%)] pointer-events-none"></div>
+        <div class="absolute -left-16 top-1/2 -translate-y-1/2 w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden opacity-30 blur-[2px] pointer-events-none transition-transform duration-1000 hover:scale-105">
+          <img src="/images/category_roses.png" alt="Red Roses framing" class="w-full h-full object-cover" />
+        </div>
+        <div class="absolute -right-16 top-1/2 -translate-y-1/2 w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden opacity-30 blur-[2px] pointer-events-none transition-transform duration-1000 hover:scale-105">
+          <img src="/images/category_tulips.png" alt="Tulips framing" class="w-full h-full object-cover" />
+        </div>
+        <div class="max-w-5xl mx-auto relative z-10 text-center space-y-6">
+          <span class="inline-flex items-center justify-center rounded-full bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.35em] text-bloom-gold">Exclusive Offer</span>
+          <h2 class="font-display font-black text-4xl sm:text-5xl text-white tracking-tight">Flat 20% OFF on Your First Order</h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Use code <span id="promo-code-badge" title="Click to copy code" class="bg-white/10 px-3 py-1 rounded-md text-bloom-gold font-mono font-bold select-all cursor-pointer hover:bg-white/15 transition-all">BLOOM20</span> at checkout for a luxury bouquet delivery with premium packaging.</p>
+          <button id="redeem-code-btn" type="button" onclick="document.getElementById('coupon-code-input').value='BLOOM20'; document.getElementById('apply-coupon-btn').click(); document.getElementById('cart-icon-btn').click();" class="inline-flex items-center justify-center rounded-full bg-bloom-gold px-8 py-4 text-xs font-bold uppercase tracking-[0.35em] text-slate-900 transition hover:scale-[1.01] shadow-[0_24px_60px_-40px_rgba(212,175,55,0.8)] cursor-pointer">Redeem Code</button>
+        </div>
+      </section>
+
+      <section id="testimonials" class="py-24 px-6 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <span class="text-[10px] font-bold uppercase tracking-[0.35em] text-bloom-sage">Client Stories</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900">What Our Clients Say</h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">Read real client experiences about freshness, packaging, and premium delivery.</p>
+          </div>
+          <div id="reviews-list-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <article class="glass-card p-8 rounded-[2.5rem] border border-slate-200/70 shadow-xl hover:shadow-2xl transition animate-fade-in-up">
+                <div class="text-bloom-gold text-xl mb-5">★★★★★</div>
+                <p class="text-slate-500 text-sm leading-relaxed mb-6 italic">“The roses arrived exquisitely wrapped, and the delivery felt personal. Their freshness lasted longer than expected.”</p>
+                <div class="flex items-center gap-4 pt-4 border-t border-slate-200">
+                  <img src="/images/customer_eleanor.png" alt="Eleanor S. portrait" class="h-12 w-12 rounded-full object-cover shadow-sm border border-slate-100" />
+                  <div>
+                    <p class="font-bold text-slate-900 text-sm">Eleanor S.</p>
+                    <p class="text-[11px] uppercase tracking-[0.24em] text-slate-500">Weddings</p>
+                  </div>
+                </div>
+              </article>
+              <article class="glass-card p-8 rounded-[2.5rem] border border-slate-200/70 shadow-xl hover:shadow-2xl transition animate-fade-in-up">
+                <div class="text-bloom-gold text-xl mb-5">★★★★★</div>
+                <p class="text-slate-500 text-sm leading-relaxed mb-6 italic">“Same-day delivery saved our anniversary. The bouquet was flawless and the packaging felt premium.”</p>
+                <div class="flex items-center gap-4 pt-4 border-t border-slate-200">
+                  <img src="/images/customer_marcus.png" alt="Marcus A. portrait" class="h-12 w-12 rounded-full object-cover shadow-sm border border-slate-100" />
+                  <div>
+                    <p class="font-bold text-slate-900 text-sm">Marcus A.</p>
+                    <p class="text-[11px] uppercase tracking-[0.24em] text-slate-500">Anniversary</p>
+                  </div>
+                </div>
+              </article>
+              <article class="glass-card p-8 rounded-[2.5rem] border border-slate-200/70 shadow-xl hover:shadow-2xl transition animate-fade-in-up">
+                <div class="text-bloom-gold text-xl mb-5">★★★★★</div>
+                <p class="text-slate-500 text-sm leading-relaxed mb-6 italic">“Beautiful blooms and thoughtful packaging. The bouquet arrived fresh and fragrant.”</p>
+                <div class="flex items-center gap-4 pt-4 border-t border-slate-200">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=faces&q=80" alt="Charlotte L. portrait" class="h-12 w-12 rounded-full object-cover shadow-sm border border-slate-100" />
+                  <div>
+                    <p class="font-bold text-slate-900 text-sm">Charlotte L.</p>
+                    <p class="text-[11px] uppercase tracking-[0.24em] text-slate-500">Gifting</p>
+                  </div>
+                </div>
+              </article>
+          </div>
+          <div class="text-center mt-12">
+            <button id="write-review-btn" class="inline-flex items-center justify-center rounded-full bg-slate-900 px-8 py-4 text-xs font-bold uppercase tracking-[0.35em] text-white transition hover:bg-slate-800">Share Your Experience</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="newsletter" class="py-24 px-6 bg-bloom-cream/50 relative overflow-hidden">
+        <div class="absolute -left-10 -bottom-10 w-32 h-32 rounded-full overflow-hidden opacity-20 blur-[2px] pointer-events-none select-none">
+          <img src="/images/category_roses.png" class="w-full h-full object-cover" />
+        </div>
+        <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full overflow-hidden opacity-20 blur-[2px] pointer-events-none select-none">
+          <img src="/images/category_wedding.png" class="w-full h-full object-cover" />
+        </div>
+        <div class="max-w-3xl mx-auto text-center rounded-[2.5rem] border border-slate-200 bg-white/90 p-10 md:p-14 shadow-xl relative z-10">
+          <span class="text-[10px] font-bold uppercase tracking-[0.35em] text-bloom-sage">Floral Insider</span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900 mt-4">Join the Bloom Bliss Family</h2>
+          <p class="text-slate-500 text-sm sm:text-base leading-relaxed mt-4">Subscribe for curated floral launches, styling inspiration, and exclusive VIP offers.</p>
+          <form id="newsletter-form" class="mt-8 flex flex-col sm:flex-row gap-4 items-center justify-center">
+            <input type="email" id="newsletter-email" required placeholder="Enter your email address" class="flex-1 min-w-[240px] rounded-full border border-slate-200 bg-slate-50 px-5 py-4 text-sm text-slate-900 outline-none transition focus:border-bloom-sage focus:ring-2 focus:ring-bloom-sage/20" />
+            <button type="submit" class="rounded-full bg-bloom-sage px-8 py-4 text-xs font-bold uppercase tracking-[0.35em] text-white transition hover:bg-bloom-sage-dark cursor-pointer">Subscribe</button>
+          </form>
+          <div id="newsletter-success" class="hidden mt-4 rounded-3xl border border-green-100 bg-green-50 px-5 py-4 text-sm text-green-700"></div>
+        </div>
+      </section>
+
+      <footer class="bg-dark-bg text-slate-400 px-6 py-16">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-4">
+            <a href="#" class="inline-flex items-center gap-3 text-2xl font-display font-black text-white mb-5"> <span class="text-bloom-gold">🌸</span> Bloom Bliss </a>
+            <p class="max-w-md text-sm leading-relaxed text-slate-400">Luxury floral arrangements with artisan styling, premium packaging, and exceptional delivery for every celebration.</p>
+            <div class="mt-8 flex items-center gap-3">
+              <a href="#" class="h-11 w-11 rounded-3xl border border-white/10 bg-white/5 grid place-items-center text-slate-300 transition hover:text-white hover:border-bloom-gold/40">𝕏</a>
+              <a href="#" class="h-11 w-11 rounded-3xl border border-white/10 bg-white/5 grid place-items-center text-slate-300 transition hover:text-white hover:border-bloom-gold/40">📸</a>
+              <a href="#" class="h-11 w-11 rounded-3xl border border-white/10 bg-white/5 grid place-items-center text-slate-300 transition hover:text-white hover:border-bloom-gold/40">📘</a>
+            </div>
+          </div>
+          <div class="lg:col-span-2">
+            <h3 class="font-display font-bold text-sm text-white uppercase tracking-[0.3em] mb-6">Collections</h3>
+            <ul class="space-y-4 text-sm text-slate-400">
+              <li><a href="#best-sellers" class="transition hover:text-white">Heritage Roses</a></li>
+              <li><a href="#best-sellers" class="transition hover:text-white">Spring Tulips</a></li>
+              <li><a href="#best-sellers" class="transition hover:text-white">Golden Sunflowers</a></li>
+              <li><a href="#best-sellers" class="transition hover:text-white">Bridal Bouquets</a></li>
+            </ul>
+          </div>
+          <div class="lg:col-span-3">
+            <h3 class="font-display font-bold text-sm text-white uppercase tracking-[0.3em] mb-6">Company</h3>
+            <ul class="space-y-4 text-sm text-slate-400">
+              <li><a href="#" class="transition hover:text-white">About Us</a></li>
+              <li><a href="#" class="transition hover:text-white">Gift Services</a></li>
+              <li><a href="#" class="transition hover:text-white">Shipping</a></li>
+              <li><a href="#" class="transition hover:text-white">Contact</a></li>
+            </ul>
+          </div>
+          <div class="lg:col-span-3">
+            <h3 class="font-display font-bold text-sm text-white uppercase tracking-[0.3em] mb-6">Contact</h3>
+            <ul class="space-y-4 text-sm leading-relaxed text-slate-400">
+              <li>📍 123 Floral Avenue, Bloom City</li>
+              <li>✉️ contact@bloomblissflorals.com</li>
+              <li>📞 +1 (800) 555-2547</li>
+              <li>⏰ Mon–Sat, 8am–7pm</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-16 border-t border-slate-700/60 pt-8 text-sm text-slate-500 text-center">© 2026 Bloom Bliss Florist Studio. All rights reserved.</div>
+      </footer>
+
+      <div id="cart-drawer-overlay" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div id="cart-drawer" class="absolute top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+          <div class="flex items-center justify-between border-b border-slate-200 p-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.35em] text-slate-400">Your Bag</p>
+              <div class="flex items-center gap-3">
+                <h3 class="font-display font-black text-xl text-slate-900">Bloom Bliss Order</h3>
+                <span id="drawer-item-count" class="hidden rounded-full bg-bloom-gold px-3 py-1 text-[10px] font-bold uppercase tracking-[0.28em] text-slate-900">0</span>
+              </div>
+            </div>
+            <button id="cart-close-btn" class="text-slate-500 hover:text-slate-900">✕</button>
+          </div>
+          <div id="drawer-items-list" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+          <div id="empty-cart-screen" class="p-6 text-center text-slate-500 hidden">
+            <p class="text-lg mb-4">Your bag is empty.</p>
+            <button id="cart-continue-shopping" class="rounded-full border border-bloom-sage text-bloom-sage px-6 py-3 text-xs uppercase tracking-[0.35em] transition hover:bg-bloom-sage/10">Continue Shopping</button>
+          </div>
+          <div id="cart-summary-section" class="hidden border-t border-slate-200 p-6 space-y-4">
+            <div class="space-y-3 text-sm text-slate-600">
+              <div class="flex justify-between"><span>Subtotal</span><span id="summary-subtotal" class="font-semibold text-slate-900">₹0.00</span></div>
+              <div id="summary-discount-row" class="flex justify-between text-green-600 hidden"><span>Gift code</span><span id="summary-discount" class="font-semibold">-₹0.00</span></div>
+              <div class="flex justify-between"><span>Shipping</span><span class="font-semibold text-slate-900">FREE</span></div>
+              <div class="flex justify-between"><span>Estimated tax</span><span id="summary-tax" class="font-semibold text-slate-900">₹0.00</span></div>
+            </div>
+            <div class="flex justify-between items-center text-sm font-bold text-slate-900"><span>Total</span><span id="summary-total">₹0.00</span></div>
+            <!-- Delivery Details & Customizations -->
+            <div class="border-t border-b border-slate-100 py-4 my-2 text-left space-y-4">
+              <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-bloom-sage">Delivery Details</p>
+              
+              <div>
+                <label for="checkout-recipient" class="text-[9px] uppercase tracking-[0.2em] text-slate-500 block">Recipient Name</label>
+                <input id="checkout-recipient" type="text" placeholder="Who is this beautiful bouquet for?" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-bloom-sage focus:ring-2 focus:ring-bloom-sage/20" />
+              </div>
+              
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="checkout-date" class="text-[9px] uppercase tracking-[0.2em] text-slate-500 block">Delivery Date</label>
+                  <input id="checkout-date" type="date" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-bloom-sage focus:ring-2 focus:ring-bloom-sage/20" />
+                </div>
+                <div>
+                  <label for="checkout-time" class="text-[9px] uppercase tracking-[0.2em] text-slate-500 block">Time Slot</label>
+                  <select id="checkout-time" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-bloom-sage focus:ring-2 focus:ring-bloom-sage/20">
+                    <option value="standard">Standard (9 AM - 6 PM)</option>
+                    <option value="morning">Morning (8 AM - 12 PM) (+₹250)</option>
+                    <option value="evening">Evening (6 PM - 9 PM) (+₹250)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="checkout-note" class="text-[9px] uppercase tracking-[0.2em] text-slate-500 block">Handwritten Card Message (Complimentary)</label>
+                <textarea id="checkout-note" rows="2" placeholder="Write your heartfelt message here..." class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-bloom-sage focus:ring-2 focus:ring-bloom-sage/20 resize-none"></textarea>
+              </div>
+            </div>
+
+            <button id="cart-checkout-btn" class="w-full rounded-full bg-bloom-sage px-6 py-4 text-xs font-bold uppercase tracking-[0.35em] text-white transition hover:bg-bloom-sage-dark cursor-pointer">Complete Checkout</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="wishlist-drawer-overlay" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div id="wishlist-drawer" class="absolute top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+          <div class="flex items-center justify-between border-b border-slate-200 p-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.35em] text-slate-400">Wishlist</p>
+              <div class="flex items-center gap-3">
+                <h3 class="font-display font-black text-xl text-slate-900">Saved Blooms</h3>
+                <span id="wishlist-drawer-count" class="hidden rounded-full bg-bloom-sage px-3 py-1 text-[10px] font-bold uppercase tracking-[0.28em] text-white">0</span>
+              </div>
+            </div>
+            <button id="wishlist-close-btn" class="text-slate-500 hover:text-slate-900">✕</button>
+          </div>
+          <div id="wishlist-items-list" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+          <div id="empty-wishlist-screen" class="p-6 text-center text-slate-500 hidden">
+            <p class="text-lg mb-4">No wishlist items yet.</p>
+            <button id="wishlist-continue-shopping" class="rounded-full border border-bloom-sage text-bloom-sage px-6 py-3 text-xs uppercase tracking-[0.35em] transition hover:bg-bloom-sage/10">Browse Bouquets</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="review-modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 p-4">
+        <div class="w-full max-w-md rounded-[2rem] bg-white p-8 shadow-2xl border border-slate-200 relative">
+          <button id="review-modal-close" class="absolute right-6 top-6 text-slate-400 hover:text-slate-900">✕</button>
+          <div class="mb-8 text-center">
+            <p class="text-[10px] uppercase tracking-[0.35em] text-bloom-sage">Leave a review</p>
+            <h3 class="font-display font-black text-2xl text-slate-900 mt-4">Tell us about your bouquet</h3>
+          </div>
+          <form id="review-form" class="space-y-5">
+            <div>
+              <label for="review-name" class="text-[10px] uppercase tracking-[0.35em] text-slate-500">Full name</label>
+              <input id="review-name" type="text" required placeholder="Eleanor Vance" class="mt-2 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-bloom-sage focus:ring-2 focus:ring-bloom-sage/20" />
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.35em] text-slate-500 mb-3">Star rating</p>
+              <div id="rating-selector" class="flex items-center gap-3 text-2xl">
+                <button type="button" data-score="1" class="star text-slate-200 transition hover:text-bloom-gold">★</button>
+                <button type="button" data-score="2" class="star text-slate-200 transition hover:text-bloom-gold">★</button>
+                <button type="button" data-score="3" class="star text-slate-200 transition hover:text-bloom-gold">★</button>
+                <button type="button" data-score="4" class="star text-slate-200 transition hover:text-bloom-gold">★</button>
+                <button type="button" data-score="5" class="star text-slate-200 transition hover:text-bloom-gold">★</button>
+              </div>
+            </div>
+            <div>
+              <label for="review-comment" class="text-[10px] uppercase tracking-[0.35em] text-slate-500">Your experience</label>
+              <textarea id="review-comment" required rows="4" placeholder="Share what you loved about freshness, packaging, and delivery." class="mt-2 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-bloom-sage focus:ring-2 focus:ring-bloom-sage/20"></textarea>
+            </div>
+            <button type="submit" class="w-full rounded-full bg-bloom-sage px-6 py-4 text-xs font-bold uppercase tracking-[0.35em] text-white transition hover:bg-bloom-sage-dark">Submit Review</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="login-modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 p-4">
+        <div class="w-full max-w-md rounded-[2rem] bg-white p-8 shadow-2xl border border-slate-200 relative">
+          <button id="login-modal-close" class="absolute right-6 top-6 text-slate-400 hover:text-slate-900">✕</button>
+          <div class="mb-8 text-center">
+            <p class="text-[10px] uppercase tracking-[0.35em] text-bloom-sage">Member Access</p>
+            <h3 class="font-display font-black text-2xl text-slate-900 mt-4">Welcome back to Bloom Bliss</h3>
+          </div>
+          <form id="login-form" class="space-y-5">
+            <div>
+              <label for="login-email" class="text-[10px] uppercase tracking-[0.35em] text-slate-500">Email</label>
+              <input id="login-email" type="email" required placeholder="you@example.com" class="mt-2 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-bloom-sage focus:ring-2 focus:ring-bloom-sage/20" />
+            </div>
+            <div>
+              <label for="login-password" class="text-[10px] uppercase tracking-[0.35em] text-slate-500">Password</label>
+              <input id="login-password" type="password" required placeholder="Enter password" class="mt-2 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-bloom-sage focus:ring-2 focus:ring-bloom-sage/20" />
+            </div>
+            <button type="submit" class="w-full rounded-full bg-bloom-sage px-6 py-4 text-xs font-bold uppercase tracking-[0.35em] text-white transition hover:bg-bloom-sage-dark">Login</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Order Success Modal -->
+      <div id="order-success-modal-overlay" class="fixed inset-0 z-55 hidden items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 p-4">
+        <div class="w-full max-w-md rounded-[2.5rem] bg-white p-8 shadow-2xl border border-slate-200 relative text-center">
+          <button id="order-success-close" class="absolute right-6 top-6 text-slate-400 hover:text-slate-900">✕</button>
+          
+          <div class="w-16 h-16 bg-pink-50 rounded-full flex items-center justify-center text-3xl mx-auto mb-5">🌸</div>
+          
+          <p class="text-[10px] uppercase tracking-[0.35em] text-bloom-gold font-bold">Order Confirmed</p>
+          <h3 class="font-display font-black text-2xl text-slate-900 mt-2">Your flowers are on the way!</h3>
+          <p class="text-xs text-slate-400 mt-2">Order ID: <span id="receipt-order-id" class="font-mono font-bold text-slate-800">#BB-89302</span></p>
+          
+          <div class="mt-6 bg-slate-50 border border-slate-100 rounded-2xl p-5 text-left text-xs space-y-3 text-slate-600">
+            <div class="flex justify-between"><span class="text-slate-400">Recipient:</span><span id="receipt-recipient" class="font-bold text-slate-800">Jane Doe</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Delivery Date:</span><span id="receipt-date" class="font-bold text-slate-800">July 5, 2026</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Total Price:</span><span id="receipt-total" class="font-bold text-slate-800">₹6,999.00</span></div>
+            <div class="border-t border-slate-200 pt-3"><span class="text-slate-400 block mb-1">Card Message:</span><p id="receipt-message" class="italic text-slate-500 leading-relaxed"></p></div>
+          </div>
+          
+          <button id="receipt-close-btn" class="mt-8 w-full rounded-full bg-bloom-sage px-6 py-4 text-xs font-bold uppercase tracking-[0.35em] text-white transition hover:bg-bloom-sage-dark cursor-pointer">Back to Store</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
